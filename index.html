@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f5">
+    <title>StudyCircle — learn better, together</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="StudyCircle home">
+          <span class="brand-mark" aria-hidden="true">s</span>
+          <span>study<span class="brand-light">circle</span></span>
+        </a>
+
+        <div class="workspace-label">STUDY CIRCLE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="feed">
+            <span class="nav-icon" aria-hidden="true">⌂</span> Student feed
+          </button>
+          <button class="nav-link" data-view="saved">
+            <span class="nav-icon" aria-hidden="true">♡</span> Saved
+            <span class="nav-count" id="saved-count">0</span>
+          </button>
+          <button class="nav-link" data-view="mine">
+            <span class="nav-icon" aria-hidden="true">▤</span> My posts
+          </button>
+          <button class="nav-link" data-view="tools">
+            <span class="nav-icon" aria-hidden="true">✦</span> Study tools
+          </button>
+          <button class="nav-link" data-view="notifications">
+            <span class="nav-icon" aria-hidden="true">♢</span> Notifications
+            <span class="nav-count" id="notification-count">0</span>
+          </button>
+          <button class="nav-link" data-view="admin">
+            <span class="nav-icon" aria-hidden="true">▦</span> Owner overview
+            <span class="nav-count">Demo</span>
+          </button>
+        </nav>
+
+        <div class="side-divider"></div>
+        <div class="workspace-label" id="domain-section-label">YOUR STUDY DOMAIN</div>
+        <nav class="owner-domain-nav" id="owner-domain-nav" aria-label="Owner study domains" hidden>
+          <button class="owner-domain-link" type="button" data-owner-domain="All domains">
+            <span class="subject-dot dot-all"></span> All domains
+          </button>
+          <button class="owner-domain-link" type="button" data-owner-domain="School">
+            <span class="subject-dot dot-blue"></span> School · Classes 9–12
+          </button>
+          <div class="owner-domain-children" aria-label="School classes">
+            <button class="owner-domain-link owner-domain-child" type="button" data-owner-domain="Class 9">Class 9</button>
+            <button class="owner-domain-link owner-domain-child" type="button" data-owner-domain="Class 10">Class 10</button>
+            <button class="owner-domain-link owner-domain-child" type="button" data-owner-domain="Class 11">Class 11</button>
+            <button class="owner-domain-link owner-domain-child" type="button" data-owner-domain="Class 12">Class 12</button>
+          </div>
+          <button class="owner-domain-link" type="button" data-owner-domain="College">
+            <span class="subject-dot dot-purple"></span> College
+          </button>
+          <button class="owner-domain-link" type="button" data-owner-domain="Entrance exams">
+            <span class="subject-dot dot-pink"></span> Entrance exams
+          </button>
+        </nav>
+        <div class="domain-summary" id="student-domain-summary">
+          <span class="subject-dot dot-purple"></span>
+          <span><strong id="profile-domain">Choose a study group</strong><small id="profile-domain-hint">Feed shows matching resources only</small></span>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="invite-card" id="invite-card">
+            <div class="invite-icon" aria-hidden="true">✳</div>
+            <strong>Know a helpful trick?</strong>
+            <p>Post your notes and help another student.</p>
+            <button class="invite-button" id="invite-share">Create a post <span aria-hidden="true">↗</span></button>
+          </div>
+          <button class="profile-button" id="profile-button" aria-label="Account options">
+            <span class="avatar avatar-me">AM</span>
+            <span class="profile-copy"><strong id="profile-name">Your profile</strong><small id="profile-level">Sign in to post</small></span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumbs">StudyCircle <span>/</span> <strong id="breadcrumb-current">Student feed</strong></div>
+          <div class="topbar-actions">
+            <span class="term-pill"><span></span> Notes from students</span>
+            <button class="share-button" id="top-share"><span aria-hidden="true">＋</span> Create a post</button>
+          </div>
+        </header>
+
+        <div class="student-preview-banner" id="student-preview-banner" role="status" hidden>
+          <div><strong>Read-only student preview</strong><span>Viewing <b id="student-preview-name"></b>'s feed.</span></div>
+          <button type="button" id="exit-student-preview">Return to Owner Overview</button>
+        </div>
+
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-star">✳</span> FOR SCHOOL, COLLEGE & EXAMS</p>
+              <h1>Study together.<br class="mobile-break"> <span>Grow together.</span></h1>
+              <p class="welcome-copy">Notes, short notes and tricks shared by students like you.</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="art-sun"></div><div class="art-page page-back"></div>
+              <div class="art-page page-front"><span>∑</span><i></i><i></i><i></i></div>
+              <div class="art-spark">✳</div><div class="art-orbit"></div>
+            </div>
+          </section>
+
+          <section class="stat-strip" aria-label="StudyCircle is for every student">
+            <div class="stat-item"><span class="stat-icon stat-violet">▤</span><span><strong>School</strong><small>Classes 9–12</small></span></div>
+            <div class="stat-separator"></div>
+            <div class="stat-item"><span class="stat-icon stat-peach">✳</span><span><strong>College</strong><small>Learn from peers</small></span></div>
+            <div class="stat-separator"></div>
+            <div class="stat-item"><span class="stat-icon stat-mint">↗</span><span><strong>Entrance exams</strong><small>Prepare together</small></span></div>
+            <div class="stat-note">A little help goes a long way <span aria-hidden="true">♥</span></div>
+          </section>
+
+          <section class="library-section" id="student-feed-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow section-eyebrow">STUDENT COMMUNITY</p>
+                <h2 id="library-title">See what students <span>shared</span></h2>
+              </div>
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="search-input" type="search" placeholder="Search notes, tags, subjects..." autocomplete="off">
+                <kbd>/</kbd>
+              </label>
+            </div>
+
+            <div class="filter-row">
+              <div class="filter-tabs" role="group" aria-label="Filter posts by type">
+                <button class="filter-tab active" data-type="All">All posts <span id="result-count">6</span></button>
+                <button class="filter-tab" data-type="Notes">Notes</button>
+                <button class="filter-tab" data-type="Short notes">Short notes</button>
+                <button class="filter-tab" data-type="Trick">Tricks</button>
+              </div>
+              <label class="sort-select">Subject
+                <select id="subject-select" aria-label="Filter by subject">
+                  <option value="All subjects">All subjects</option>
+                  <option>Maths</option><option>Science</option><option>Physics</option>
+                  <option>Chemistry</option><option>Biology</option><option>English</option>
+                  <option>Computer Science</option><option>Social Science</option>
+                  <option>Aptitude</option><option>Reasoning</option>
+                </select>
+              </label>
+            </div>
+            <p class="domain-note" id="domain-note"></p>
+
+            <div class="feed-list" id="feed-list" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span aria-hidden="true">⌕</span>
+              <h3>No posts found</h3>
+              <p>Try another filter, or be the first to share something for this group.</p>
+              <button id="clear-filters">Clear filters</button>
+            </div>
+            <div class="library-footer"><span class="footer-line"></span><span>Made better by sharing <span class="footer-heart">♥</span></span><span class="footer-line"></span></div>
+          </section>
+
+          <section class="feature-section" id="study-tools-section" hidden aria-labelledby="study-tools-title">
+            <div class="section-heading feature-heading">
+              <div>
+                <p class="eyebrow section-eyebrow">YOUR STUDY SPACE</p>
+                <h2 id="study-tools-title">Tools to help you <span>revise.</span></h2>
+              </div>
+            </div>
+            <p class="feature-notice">Demo mode: flashcards, quizzes and groups are saved only in this browser.</p>
+            <div class="tools-grid">
+              <article class="tool-panel">
+                <div class="tool-panel-heading"><h3>Flashcards</h3><span>Quick question-and-answer revision</span></div>
+                <form id="flashcard-form" class="feature-form">
+                  <label class="form-field">Front of card
+                    <input name="front" maxlength="160" required placeholder="e.g. What is photosynthesis?">
+                  </label>
+                  <label class="form-field">Answer
+                    <textarea name="back" rows="3" maxlength="500" required placeholder="Write a short answer"></textarea>
+                  </label>
+                  <p class="form-error" id="flashcard-error" role="alert"></p>
+                  <button class="submit-button" type="submit">Add flashcard</button>
+                </form>
+                <div class="study-items" id="flashcards-list"></div>
+              </article>
+              <article class="tool-panel">
+                <div class="tool-panel-heading"><h3>Quick quiz</h3><span>Create and practise MCQs</span></div>
+                <form id="quiz-form" class="feature-form">
+                  <label class="form-field">Question
+                    <input name="question" maxlength="220" required placeholder="Write a question">
+                  </label>
+                  <label class="form-field">Answer choices <small>Enter one choice per line</small>
+                    <textarea name="choices" id="quiz-choices" rows="4" maxlength="500" required placeholder="Choice 1&#10;Choice 2&#10;Choice 3"></textarea>
+                  </label>
+                  <label class="form-field">Correct answer
+                    <select name="answer" id="quiz-answer" required><option value="">Add choices first</option></select>
+                  </label>
+                  <p class="form-error" id="quiz-error" role="alert"></p>
+                  <button class="submit-button" type="submit">Save quiz question</button>
+                </form>
+                <div class="study-items" id="quizzes-list"></div>
+              </article>
+              <article class="tool-panel group-tool-panel">
+                <div class="tool-panel-heading"><h3>Study groups</h3><span>Find classmates with the same focus</span></div>
+                <form id="study-group-form" class="feature-form">
+                  <label class="form-field">Group name
+                    <input name="name" maxlength="50" required placeholder="e.g. Class 10 Maths revision">
+                  </label>
+                  <label class="form-field">Study subject
+                    <input name="subject" maxlength="50" required placeholder="e.g. Algebra">
+                  </label>
+                  <p class="form-error" id="study-group-error" role="alert"></p>
+                  <button class="submit-button" type="submit">Create study group</button>
+                </form>
+                <div class="study-items" id="study-groups-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="feature-section" id="notifications-section" hidden aria-labelledby="notifications-title">
+            <div class="section-heading feature-heading">
+              <div>
+                <p class="eyebrow section-eyebrow">YOUR UPDATES</p>
+                <h2 id="notifications-title">Notifications</h2>
+              </div>
+              <button class="secondary-button" id="mark-all-read" type="button">Mark all as read</button>
+            </div>
+            <p class="feature-notice">Demo mode: notifications are generated by activity in this browser only.</p>
+            <div class="notification-list" id="notification-list" aria-live="polite"></div>
+          </section>
+
+          <section class="admin-dashboard" id="admin-dashboard" hidden aria-labelledby="admin-title">
+            <div class="admin-heading">
+              <p class="eyebrow section-eyebrow">OWNER OVERVIEW · DEMO</p>
+              <h2 id="admin-title">Student community <span>overview</span></h2>
+              <p>Browse, edit, delete and share resources across every study group saved in this browser.</p>
+              <button class="share-button" id="admin-share"><span aria-hidden="true">＋</span> Share a resource</button>
+            </div>
+            <div class="admin-notice"><strong>Preview only:</strong> this prototype does not secure admin access or share data online. Use a server-side admin role before managing real student accounts.</div>
+            <div class="admin-stats">
+              <article><span>Student profiles</span><strong id="admin-users-count">0</strong></article>
+              <article><span>Study posts</span><strong id="admin-posts-count">0</strong></article>
+              <article><span>Files shared</span><strong id="admin-files-count">0</strong></article>
+              <article><span>Helpful likes</span><strong id="admin-likes-count">0</strong></article>
+            </div>
+            <section class="admin-panel">
+              <div class="admin-panel-heading"><h3>Student profiles</h3><span>Name, email, phone and study group</span></div>
+              <div class="admin-table-wrap">
+                <table>
+                  <thead><tr><th>Student</th><th>Email</th><th>Phone</th><th>Study group</th><th>Course / branch</th><th>Posts</th><th>Files</th><th>Support</th></tr></thead>
+                  <tbody id="admin-users-table"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="admin-panel">
+              <div class="admin-panel-heading"><h3>Reported resources</h3><span>Local demo reports</span></div>
+              <div class="admin-table-wrap">
+                <table>
+                  <thead><tr><th>Resource</th><th>Reported by</th><th>Reason</th><th>Details</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="admin-reports-table"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="admin-panel">
+              <div class="admin-panel-heading">
+                <h3>Study resources</h3>
+                <label class="admin-domain-filter">View domain
+                  <select id="admin-domain-filter">
+                    <option value="All domains">All domains</option>
+                    <optgroup label="School">
+                      <option value="School">All school classes</option>
+                      <option>Class 9</option><option>Class 10</option>
+                      <option>Class 11</option><option>Class 12</option>
+                    </optgroup>
+                    <optgroup label="College"><option>College</option></optgroup>
+                    <option value="Entrance exams" hidden>Entrance exams</option>
+                    <optgroup label="Entrance exams">
+                      <option>JEE Main</option><option>JEE Advanced</option><option>NEET UG</option>
+                      <option>CUET UG</option><option>CUET PG</option><option>GATE</option>
+                      <option>CAT</option><option>CLAT</option><option>UPSC CSE</option>
+                      <option>NDA</option><option>UGC NET</option>
+                    </optgroup>
+                  </select>
+                </label>
+              </div>
+              <div class="admin-college-filters" id="admin-college-filters" hidden>
+                <label>College stream
+                  <select id="admin-filter-college-area"><option value="">All streams</option></select>
+                </label>
+                <label>Course or degree
+                  <select id="admin-filter-college-course" disabled><option value="">Choose a stream first</option></select>
+                </label>
+                <label>Branch or specialization
+                  <select id="admin-filter-college-branch" disabled><option value="">Choose a course first</option></select>
+                </label>
+              </div>
+              <div class="admin-table-wrap">
+                <table>
+                  <thead><tr><th>Post</th><th>Student</th><th>Group</th><th>Type / subject</th><th>Course / exam</th><th>Study content</th><th>File</th><th>Helpful</th><th>Manage</th></tr></thead>
+                  <tbody id="admin-posts-table"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="share-modal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <button class="modal-close" id="close-modal" aria-label="Close dialog">×</button>
+        <p class="eyebrow section-eyebrow" id="share-eyebrow">SHARE WITH OTHER STUDENTS</p>
+        <h2 id="share-title">Create a study <span>post.</span></h2>
+        <p class="modal-intro" id="share-intro">Post notes, a quick summary or a trick that helped you learn.</p>
+        <form id="share-form">
+          <label class="form-field">Post title
+            <input name="title" required maxlength="90" placeholder="e.g. Easy way to remember the planets">
+          </label>
+          <div class="form-row">
+            <label class="form-field">Share with study domain
+              <select name="audience" id="post-audience" required>
+                <option>School</option><option>Classes 9–10</option><option>Classes 11–12</option>
+                <option>College</option><option>Entrance exams</option>
+              </select>
+            </label>
+            <label class="form-field">Post type
+              <select name="type" required>
+                <option>Notes</option><option>Short notes</option><option>Trick</option>
+              </select>
+            </label>
+          </div>
+          <div class="college-fields" id="post-college-fields" hidden>
+            <label class="form-field">College stream
+              <select name="collegeArea" id="post-college-area">
+                <option value="">Choose stream</option><option>Engineering</option><option>Medical</option><option>Other</option>
+              </select>
+            </label>
+            <label class="form-field">Course or degree
+              <select name="collegeCourse" id="post-college-course"><option value="">Choose course</option></select>
+            </label>
+            <label class="form-field">Branch or specialization
+              <select name="collegeBranch" id="post-college-branch"><option value="">Choose branch</option></select>
+            </label>
+          </div>
+          <div class="college-fields" id="post-exam-fields" hidden>
+            <label class="form-field">Entrance exam
+              <select name="exam" id="post-exam"><option value="">Choose exam</option></select>
+            </label>
+            <label class="form-field" id="post-custom-exam-field" hidden>Add a missing exam
+              <input name="customExam" id="post-custom-exam" maxlength="60" placeholder="Type the exam name">
+            </label>
+          </div>
+          <p class="form-hint" id="post-subject-hint" hidden>Choose a stream, course and branch for matching subjects. If a subject is missing, choose “Add a missing subject”.</p>
+          <div class="form-row">
+            <label class="form-field">Subject
+              <select name="subject" id="post-subject" required>
+                <option value="">Choose a subject</option>
+              </select>
+            </label>
+            <label class="form-field" id="post-context-field">Class, course or exam
+              <input name="course" id="post-course-input" required maxlength="60" placeholder="e.g. Class 10 · JEE · B.Com">
+            </label>
+          </div>
+          <label class="form-field" id="post-custom-subject-field" hidden>Add a missing subject
+            <input name="customSubject" id="post-custom-subject" maxlength="60" placeholder="Type the subject name">
+          </label>
+          <label class="form-field">Your post
+            <textarea name="description" rows="5" required maxlength="1200" placeholder="Write your notes, short summary or trick here..."></textarea>
+          </label>
+          <label class="form-field">Tags <small>Optional · separate tags with commas</small>
+            <input name="tags" maxlength="120" placeholder="e.g. revision, formulas, exam tips">
+          </label>
+          <label class="file-picker">
+            <span class="file-icon" aria-hidden="true">＋</span>
+            <span><strong id="post-file-label">Choose a file to attach (optional)</strong><small>PDF, PPT/PPTX, DOC/DOCX, JPG, PNG, XLS/XLSX or TXT · up to 10 MB</small></span>
+            <input name="attachment" id="post-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.jpg,.jpeg,.png,.webp,.gif,.txt,.odt,.odp,.xls,.xlsx,.csv">
+          </label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="submit-button" id="post-submit" type="submit">Publish post <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note">Be kind. Share only notes and material you have permission to post.</p>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="auth-modal" hidden>
+      <section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <p class="eyebrow section-eyebrow">WELCOME TO STUDYCIRCLE</p>
+        <h2 id="auth-title">Create your <span>account.</span></h2>
+        <p class="modal-intro" id="auth-intro">Create an account to post and save study tips.</p>
+        <div class="auth-tabs" role="group" aria-label="Account options">
+          <button class="auth-tab active" type="button" data-auth-view="create">Create account</button>
+          <button class="auth-tab" type="button" data-auth-view="login">Log in</button>
+        </div>
+        <form id="create-profile-form">
+          <label class="form-field">Your name
+            <input name="name" autocomplete="name" required maxlength="40" placeholder="e.g. Riya">
+          </label>
+          <label class="form-field">Email address
+            <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          </label>
+          <label class="form-field">Phone number
+            <input name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="+91 98765 43210">
+          </label>
+          <label class="form-field">Create a password
+            <input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
+          </label>
+          <p class="form-error" id="profile-error" role="alert"></p>
+          <button class="submit-button" type="submit">Create account <span aria-hidden="true">↗</span></button>
+        </form>
+        <form id="choose-profile-form" hidden>
+          <label class="form-field">Email address
+            <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          </label>
+          <label class="form-field">Password
+            <input name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password">
+          </label>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="submit-button" type="submit">Log in <span aria-hidden="true">↗</span></button>
+        </form>
+        <form id="select-domain-form" hidden>
+          <label class="form-field">Choose your study domain
+            <select name="audience" id="profile-audience" required>
+              <option value="">Choose your group</option>
+              <option>Classes 9–10</option><option>Classes 11–12</option>
+              <option>College</option><option>Entrance exams</option>
+            </select>
+          </label>
+          <div class="college-fields" id="profile-college-fields" hidden>
+            <label class="form-field">College stream
+              <select name="collegeArea" id="profile-college-area">
+                <option value="">Choose stream</option><option>Engineering</option><option>Medical</option><option>Other</option>
+              </select>
+            </label>
+            <label class="form-field">Course or degree
+              <select name="collegeCourse" id="profile-college-course"><option value="">Choose course</option></select>
+            </label>
+            <label class="form-field">Branch or specialization
+              <select name="collegeBranch" id="profile-college-branch"><option value="">Choose branch</option></select>
+            </label>
+          </div>
+          <div class="college-fields" id="profile-exam-fields" hidden>
+            <label class="form-field">Which entrance exam are you preparing for?
+              <select name="exam" id="profile-exam"><option value="">Choose exam</option></select>
+            </label>
+          </div>
+          <p class="form-error" id="domain-error" role="alert"></p>
+          <button class="submit-button" type="submit">Continue to StudyCircle <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="privacy-note">Demo only: accounts and resources stay in this browser. This is not a secure online account service.</p>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
